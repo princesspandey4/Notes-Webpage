@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notes App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>📝 Notes App</h2>
+
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search notes...">
+    <span id="clearSearch">❌</span>
+  </div>
+
+  <button id="darkToggle">🌙</button>
+  <button id="clearAll">🗑 Clear All Notes</button>
+
+</header>
+
+<main>
+  <!-- Editor -->
+  <section class="editor">
+    <input type="text" id="title" placeholder="Note title">
+    <textarea id="content" placeholder="Write your note..." maxlength="1500"></textarea>
+
+    <div class="editor-footer">
+      <span id="counter">0 / 1500</span>
+      <p id="limitError" class="limit-error">
+        Word limit reached (1500 characters)
+      </p>
+      <button id="addNote">Save Note</button>
+    </div>
+  </section>
+
+  <!-- Saved Notes -->
+  <section class="notes-section">
+    <h3>📌 Saved Notes</h3>
+    <p id="emptyState" class="empty-state">
+      📝 No notes yet!
+      Enter 1st note
+    </p>
+    <div class="notes" id="notes"></div>
+  </section>
+</main>
+
+<!-- Undo Delete -->
+<div id="undoBox" class="undo-box">
+  Note deleted
+  <button onclick="undoDelete()">Undo</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
